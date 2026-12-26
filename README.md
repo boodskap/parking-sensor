@@ -78,11 +78,13 @@ About **₹2,960** for one hand-wired sensor, before delivery. Prices were seen 
 |---|---|
 | Seeed XIAO nRF52840 with Wio-SX1262 radio and antenna, sold as a kit ([Robocraze](https://robocraze.com/products/seeed-studio-xiao-nrf52840-module-wio-sx1262-kit-for-meshtastic)) | 1,519 |
 | MMC5983MA magnetic sensor board with I2C, up to 26 × 26 mm ([Robocraze](https://robocraze.com/products/7semi-mmc5983ma-3-axis-mini-magnetometer-sensor-breakout-module), few in stock) | 459 |
-| LiPo cell 103450, 3.7 V 1800 mAh, **with protection board** ([Probots](https://probots.co.in/3-7v-1800mah-lipo-battery-103450-open-ended.html)) | 339 |
+| LiPo cell 103450, 3.7 V 1800 mAh, **with protection board, at most 51 mm long over everything** ([Probots](https://probots.co.in/3-7v-1800mah-lipo-battery-103450-open-ended.html)) | 339 |
 | JST plug and socket with wires, 2-pin ([Probots](https://probots.co.in/jst-sm-2-pin-connector-pair-15cm-wire.html)) | 39 |
 | About 350 g of ASA filament | 350 (est.) |
 | Four M6 × 20 mm countersunk screws, stainless A4, and four M6 anchors for concrete with an inside thread | 150 (est.) |
 | Four M3 × 10 mm countersunk stainless screws, four M3 brass inserts for a 4 mm hole, 0.4 m of 2 mm silicone cord, foam tape, thin wire | 100 (est.) |
+
+> **The battery cell's length:** ask the shop for it or measure it before you buy several: many are 51 to 54 mm, and those over 51 mm do not fit. Never press, bend or fold a cell to make it fit. If yours is longer, take type 103048 (48 x 30 x 10 mm, about 1500 mAh) or 103040 (40 x 30 x 10 mm, 1200 mAh), also with a protection board. The battery then lasts about a sixth or a third less. Fill the space that is left with soft foam, so that the cell cannot slide.
 
 The sensor chip has to be an **MMC5983MA**. Boards with an HMC5883L, QMC5883L or MMC5603 look alike but need another program.
 
