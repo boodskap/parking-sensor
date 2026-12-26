@@ -1,0 +1,13 @@
+partdown 3
+part "Magnetic sensor board" {
+  bought
+  designation "MMC5983MA magnetic sensor board with I2C, up to 26 × 26 mm"
+  mass 2 g
+  color "#7a1f2b"
+  // rough: largest outline that fits. The seller's drawing was not seen
+  sketch plan on xy { outline = rect(26 mm, 26 mm, corner: 2 mm) }
+  plate = extrude(plan, 1.6 mm)
+  sketch chip_plan on plate.top { chip = rect(3 mm, 3 mm) }
+  chip = extrude(chip_plan, 1 mm)
+  frame foot = place(plate.bottom, at: [0, 0])
+}

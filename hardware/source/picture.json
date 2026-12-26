@@ -1,0 +1,138 @@
+{
+ "model": "model.json",
+ "out": ".",
+ "looks": {
+  "base_plate": "teal",
+  "battery": "lipo",
+  "board": "pcb",
+  "xiao": "pcb_black",
+  "lora": "grey",
+  "sensor_board": "red",
+  "ground_screws": "steel",
+  "cover_screws": "steel"
+ },
+ "cutaway": {
+  "cut": [
+   "dome"
+  ],
+  "plane": {
+   "axis": "z",
+   "at": 17,
+   "remove": "+"
+  },
+  "view": [
+   -0.12,
+   -1,
+   1.3
+  ],
+  "scene": [
+   {
+    "name": "kerb",
+    "box": [
+     190,
+     138,
+     34
+    ],
+    "at": [
+     0,
+     0,
+     -17
+    ],
+    "look": "wall"
+   }
+  ],
+  "labels": {
+   "dome": [
+    "Cover",
+    "cut open here"
+   ],
+   "battery": [
+    "LiPo battery",
+    "about a year on one charge",
+    "r"
+   ],
+   "xiao": [
+    "XIAO nRF52840",
+    "decides: car or no car",
+    "l"
+   ],
+   "lora": [
+    "LoRa radio",
+    "tells the receiver",
+    "l"
+   ],
+   "sensor_board": [
+    "Magnetic sensor",
+    "feels the steel of a car",
+    "l"
+   ],
+   "base_plate": [
+    "Base plate",
+    "stays flat on the concrete"
+   ],
+   "ground_screws": [
+    "Ground screws",
+    "four, into metal anchors"
+   ],
+   "kerb": [
+    "Kerb or wheel stop",
+    "wheels stay off it"
+   ]
+  }
+ },
+ "exploded": {
+  "rows": [
+   "ground_screws",
+   "dome",
+   [
+    "xiao",
+    "lora"
+   ],
+   [
+    "board",
+    "battery",
+    "sensor_board"
+   ],
+   "base_plate",
+   "cover_screws"
+  ],
+  "labels": {
+   "ground_screws": [
+    "Ground screws",
+    "four M6 × 20 mm, A4"
+   ],
+   "dome": [
+    "Cover",
+    "printed in ASA"
+   ],
+   "xiao": [
+    "XIAO nRF52840",
+    "from the Seeed kit"
+   ],
+   "lora": [
+    "LoRa radio",
+    "Wio-SX1262, same kit"
+   ],
+   "board": [
+    "Circuit board",
+    "31 × 37 mm"
+   ],
+   "battery": [
+    "LiPo battery",
+    "1800 mAh, protected"
+   ],
+   "sensor_board": [
+    "Magnetic sensor",
+    "MMC5983MA board"
+   ],
+   "base_plate": [
+    "Base plate",
+    "printed in ASA"
+   ],
+   "cover_screws": [
+    "Cover screws",
+    "four M3 × 10 mm"
+   ]
+  }
+ }
+}

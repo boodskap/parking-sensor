@@ -1,0 +1,19 @@
+partdown 3
+part "Circuit board" {
+  bought
+  designation "Parking sensor circuit board, 2 layers, 1.6 mm, with its small parts"
+  mass 5 g
+  color "#0f5a3a"
+  // rough: the exact board is hardware/pcb/parking_sensor.step in the repository. x and y are the case's
+  sketch plan on xy { outline = rect(31 mm, 36.8 mm, center: [-24.1 mm, -16.8 mm], corner: 1 mm) }
+  plate = extrude(plan, 1.6 mm)
+  sketch plug_plan on plate.top {
+    battery = rect(4.8 mm, 6.2 mm, center: [-12.2 mm, -31.1 mm])
+    sensor = rect(6 mm, 12.7 mm, center: [-11.9 mm, -13.5 mm])
+    plugs = battery + sensor
+  }
+  plugs = extrude(plug_plan, 7 mm)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame xiao_at = place(plate.top, at: [-28.1 mm, -26.1 mm])
+  frame lora_at = place(plate.top, at: [-28.1 mm, -7.5 mm])
+}

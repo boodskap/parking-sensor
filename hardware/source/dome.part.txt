@@ -1,0 +1,72 @@
+partdown 3
+part "Cover" {
+  material "ASA"
+  color "#ece9e1"
+  made by print(walls: 6, infill: 100, supports: false)
+  or made by print(walls: 6, infill: 100), material "PETG", warning "PETG softens sooner than ASA in the sun"
+
+  param half_x = 62 mm in 60..80 mm "Half the length on the ground"
+  param half_y = 57 mm in 55..75 mm "Half the width on the ground"
+  param base = 5 mm in 4..8 mm "Thickness of the base plate below"
+  // why: the roof is 10 mm so that a car wheel that strays onto it does not break it, by the simulations
+  param top = 36 mm in 36..44 mm "Height above the ground"
+  param rim = 5 mm in 3..8 mm "Upright edge at the foot"
+  param slope = 34 deg in 25..45 deg "Slope of the sides"
+  param roof = 10 mm in 5..12 mm "Roof over the electronics"
+  let ceiling = top - roof
+
+  // Upright foot, which gives the first bump of a wheel or shoe a solid edge
+  sketch foot_plan on xy(base) { outline = rect(2 * half_x, 2 * half_y, corner: 18 mm) }
+  foot = extrude(foot_plan, rim)
+  // Sloped sides, so that shoes, brooms and wheels ride over it. They print without supports
+  sketch hill_plan on foot.top { outline = rect(2 * half_x, 2 * half_y, corner: 18 mm) }
+  hill = extrude(hill_plan, top - base - rim, draft: slope)
+  // Letter P, sunk so that the cover still prints flat on its top
+  sketch letter_plan on xy(top) { letter = text("P", height: 26 mm, font: bold, at: [-9 mm, -13 mm]) }
+  letter = cut(letter_plan, depth: 0.8 mm)
+
+  // Room for the circuit board
+  let board_room = [-24.5 mm, -16.6 mm]
+  sketch board_plan on xy(base) { room = rect(33 mm, 38.8 mm, center: board_room, corner: 3 mm) }
+  board_room_cut = cut(board_plan, from: base - ceiling, depth: ceiling - base)
+  // Room for the magnetic sensor, with the antenna under its ceiling
+  sketch sensor_plan on xy(base) { room = rect(33 mm, 28 mm, center: [-24.5 mm, 22 mm], corner: 3 mm) }
+  sensor_room_cut = cut(sensor_plan, from: base - ceiling, depth: ceiling - base)
+  // why: the ceiling over the battery is low, which makes the roof thick there, and still leaves the cell 3 mm to swell
+  param battery_room = 13.5 mm in 13.5..18 mm "Height of the battery's room"
+  sketch battery_plan on xy(base) { room = rect(40 mm, 72 mm, center: [21 mm, 0], corner: 3 mm) }
+  battery_room_cut = cut(battery_plan, from: -battery_room, depth: battery_room)
+
+  // Ways for the wires through the two ribs
+  sketch wire_plan on xy(base) {
+    battery_way = rect(12 mm, 9 mm, center: [-3.5 mm, -29 mm])
+    sensor_way = rect(10 mm, 8 mm, center: [-14 mm, 5.5 mm])
+    antenna_way = rect(8 mm, 8 mm, center: [-34 mm, 5.5 mm])
+    ways = battery_way + sensor_way
+  }
+  wire_ways = cut(wire_plan.ways, from: -7 mm, depth: 7 mm)
+  antenna_way = cut(wire_plan.antenna_way, from: base - ceiling, depth: ceiling - base)
+
+  // Groove for a 2 mm silicone cord, pressed by the base plate
+  sketch groove_plan on foot.bottom {
+    outer = rect(94.8 mm, 84.8 mm, corner: 7.4 mm)
+    inner = rect(90 mm, 80 mm, corner: 5 mm)
+    ring = outer - inner
+  }
+  groove = cut(groove_plan, depth: 1.5 mm)
+
+  // Four M6 screws into anchors in the ground. Their heads are sunk, and the cone needs no support in the print
+  let anchor_points = [[50.5 mm, 45.5 mm], [-50.5 mm, 45.5 mm], [-50.5 mm, -45.5 mm], [50.5 mm, -45.5 mm]]
+  param head_z = 11.5 mm in 11..14 mm "Top of the ground screws' heads"
+  sketch head_plan on xy(head_z) { heads = repeat(circle(d: 14 mm), at: anchor_points) }
+  head_room = cut(head_plan, from: head_z - top, depth: top - head_z)
+  frame anchor_face = place(origin: [0, 0, head_z], z: [0, 0, 1])
+  anchor_holes = hole(anchor_face, at: anchor_points, d: 7 mm, countersink_d: 14 mm)
+
+  // Brass inserts for the four screws that hold the base plate
+  let insert_points = [[52.5 mm, 0], [-52.5 mm, 0], [22 mm, 47.5 mm], [-22 mm, -47.5 mm]]
+  insert_holes = hole(foot.bottom, at: [[52.5 mm, 0, base], [-52.5 mm, 0, base], [22 mm, 47.5 mm, base], [-22 mm, -47.5 mm, base]], d: 4 mm, depth: 7 mm)
+
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame print_bed = place(hill.top, at: [30 mm, 0])
+}

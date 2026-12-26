@@ -1,0 +1,68 @@
+{
+ "title": "Wheel on top",
+ "format": "5.159",
+ "target": 2,
+ "body": "dome",
+ "inputs": [
+  "500 kg * gravity"
+ ],
+ "partMaterial": "ASA",
+ "madeFor": {
+  "loads": "source=d1ntibpy2166136261;axis=z;parts=0fz8m,4,4 6rznd,1,1 7qe58,4,4 n3jws,1,1 qusya,1,1 stak5,1,1 zaeei,1,1 zvhc7,1,1;0fz8m:contact=-62,62,-55.5,-25,19,49.5,-49.5,-19,25,55.5 -57,57,-50.5,-3,-3,44.5,-44.5,3,3,50.5 5,36,5,5,5,5,10,10,10,10;6rznd:contact=-62,62,-39.9,-17.6 -57,57,-35,-17.2 5,36,9.1,16;7qe58:contact=-62,62,-56.5,-56.5,44.5,44.5,-44.5,-44.5,56.5,56.5 -57,57,-51.5,-51.5,39.5,39.5,-39.5,-39.5,51.5,51.5 5,36,5,5,5,5,11.5,11.5,11.5,11.5;n3jws:contact=-62,62,-38.9,-17.4 -57,57,-16.4,1.4 5,36,9.1,23.1;qusya:contact=-62,62,-39.6,-8.6 -57,57,-35.2,1.6 5,36,7.5,16.1;stak5:contact=-62,62,4,38 -57,57,-20,30 5,36,5.5,15.5;zaeei:contact=-62,62,-62,62 -57,57,-57,57 5,36,5,8.5;zvhc7:contact=-62,62,-36.5,-10.5 -57,57,9,35 5,36,6.5,9.1;zaeei:material=ASA;7qe58:material=304 stainless;500 kg * gravity @  @ ((500000*9806.65)/1000000)=4903.325;#=1726zcm",
+  "touches": "0=1;0:zaeei=1;1=1;1:zaeei=1;1:7qe58=1;2=1;2:zaeei=1;2:7qe58=1;3=1;3:zaeei=1;3:7qe58=1;4=1;4:zaeei=1;4:7qe58=1;5=0",
+  "strength": "formed=",
+  "answer": "source=d1ntibpy2166136261;axis=z;solid=156248464;strength=3633381563;up=[0,0,1];asked=283497250;seconds=34"
+ },
+ "partBox": [
+  [-62,-57,5],
+  [62,57,36]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "loadDuration": 0,
+ "temperature": "60 °C",
+ "clamps": [
+  {
+   "name": "Base plate",
+   "faces": [
+    "foot flat [0,0,-1] from [-62,-57,5] to [62,57,5] 0t7z-rmna-40-4akk-kviv-@oor3",
+    "foot flat [0,0,-1] from [-45,-40,5] to [45,40,5] 0t7z-rmna-26-4akk-kviv-@oor3",
+    "foot flat [0,0,-1] from [-30,2.8,5] to [-19,8,5] 0t7z-b6gb-100-4akk-4akk-@oor3"
+   ],
+   "rests": true
+  },
+  {
+   "name": "Screw 1",
+   "faces": [
+    "anchor_holes hole [0,0,1] from [47,42,5] to [54,49,8] 0t7z-seke-134-lhye-wc1q-@d744"
+   ]
+  },
+  {
+   "name": "Screw 2",
+   "faces": [
+    "anchor_holes hole [0,0,1] from [-54,42,5] to [-47,49,8] 0t7z-bkrc-134-dl1t-ravr-@esdn"
+   ]
+  },
+  {
+   "name": "Screw 3",
+   "faces": [
+    "anchor_holes hole [0,0,1] from [-54,-49,5] to [-47,-42,8] 0t7z-lbb2-134-wc1q-lhye-@djwi"
+   ]
+  },
+  {
+   "name": "Screw 4",
+   "faces": [
+    "anchor_holes hole [0,0,1] from [47,-49,5] to [54,-42,8] 0t7z-em1k-134-ravr-dl1t-@bt21"
+   ]
+  }
+ ],
+ "forces": [
+  {
+   "name": "Wheel",
+   "faces": [
+    "hill flat [0,0,1] from [-44.46,-39.46,36] to [44.46,39.46,36] 0t7z-m3x4-95-xflb-@820x"
+   ],
+   "force": [0,0,"-5000 N"]
+  }
+ ]
+}

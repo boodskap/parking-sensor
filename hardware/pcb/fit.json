@@ -1,0 +1,5 @@
+{
+ "case": "../parking_sensor.step",
+ "z": 7.5,
+ "ignore": ["Circuit board", "XIAO nRF52840", "LoRa radio"]
+}

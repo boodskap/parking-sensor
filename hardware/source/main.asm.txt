@@ -1,0 +1,22 @@
+partdown 3
+assembly "Parking sensor" {
+  use base_plate = part("base_plate.part")
+  use dome = part("dome.part")
+  use battery = part("battery.part")
+  use board = part("board.part")
+  use xiao = part("xiao.part")
+  use lora = part("lora.part")
+  use sensor_board = part("sensor_board.part")
+  use ground_screws = part("ground_screw.part", copies: 4)
+  use cover_screws = part("cover_screw.part", copies: 4)
+  // The cover lifts off the plate to charge the battery
+  joint cover_on = prismatic(base_plate.home, dome.home, same_way: true, limit: 0..45 mm, at: 0 mm)
+  joint battery_in = fixed(base_plate.battery_at, battery.foot, same_way: false)
+  joint board_in = fixed(base_plate.board_at, board.home, same_way: true)
+  joint xiao_on = fixed(board.xiao_at, xiao.foot, offset_a: place(origin: [0, 0, 0], z: [0, 0, 1], x: [-1, 0, 0]))
+  joint lora_on = fixed(board.lora_at, lora.foot)
+  joint sensor_in = fixed(base_plate.sensor_at, sensor_board.foot)
+  joint cover_screws_in = fixed(base_plate.screw_places, cover_screws.seat, same_way: true)
+  joint ground_screws_in = fixed(base_plate.anchor_places, ground_screws.seat, same_way: true, offset_a: place(origin: [0, 0, 6.5 mm], z: [0, 0, 1]))
+  fit inserts = threaded(cover_screws, dome, pitch: 0.5 mm)
+}

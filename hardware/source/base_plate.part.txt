@@ -1,0 +1,30 @@
+partdown 3
+part "Base plate" {
+  use dome = part("dome.part")
+  material "ASA"
+  color "#2f8f83"
+  made by print(walls: 6, infill: 100)
+  or made by print(walls: 6, infill: 100), material "PETG", warning "PETG softens sooner than ASA in the sun"
+  // Flat plate with the same outline as the cover, so that its whole rim lies on the ground
+  sketch plan on xy { outline = rect(2 * dome.half_x, 2 * dome.half_y, corner: 18 mm) }
+  plate = extrude(plan, dome.base)
+  foot_edge = chamfer(edges(plate.bottom, plate.sides), 0.6 mm)
+  // Low fence that keeps the battery and the board in their places
+  sketch fence_plan on plate.top {
+    battery = rect(36.6 mm, 53.6 mm, center: [21 mm, 5 mm], corner: 2 mm) - rect(34.6 mm, 51.6 mm, center: [21 mm, 5 mm], corner: 1 mm) - rect(14 mm, 6 mm, center: [21 mm, -21.5 mm])
+    sensor = rect(29.4 mm, 26.5 mm, center: [-23.5 mm, 22.2 mm], corner: 2 mm) - rect(27 mm, 40 mm, center: [-23.5 mm, 22.2 mm])
+    fences = battery + sensor
+  }
+  fences = extrude(fence_plan, 3.5 mm)
+  // The four ground screws pass through
+  anchor_holes = hole(plate.top, at: dome.anchor_points, d: 7 mm)
+  // Sunk M3 screws up into the cover
+  cover_screws = hole(plate.bottom, at: [[52.5 mm, 0, 0], [-52.5 mm, 0, 0], [22 mm, 47.5 mm, 0], [-22 mm, -47.5 mm, 0]], d: 3.4 mm, countersink_d: 7 mm)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame screw_places = place(plate.bottom, at: [[52.5 mm, 0, 0], [-52.5 mm, 0, 0], [22 mm, 47.5 mm, 0], [-22 mm, -47.5 mm, 0]])
+  frame board_at = place(origin: [0, 0, dome.base + 2.5 mm], z: [0, 0, 1])
+  frame battery_at = place(origin: [21 mm, 5 mm, dome.base + 0.5 mm], z: [0, 0, 1])
+  frame sensor_at = place(origin: [-23.5 mm, 22 mm, dome.base + 1.5 mm], z: [0, 0, 1])
+  frame anchor_places = place(plate.top, at: dome.anchor_points)
+  frame print_bed = place(plate.bottom, at: [0, 0])
+}

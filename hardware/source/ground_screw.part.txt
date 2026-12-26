@@ -1,0 +1,12 @@
+partdown 3
+part "Ground screw" {
+  bought
+  designation "M6 × 20 mm countersunk screw, A4 stainless, with a drop-in anchor in the concrete"
+  material "304 stainless"
+  color "#c9ccd1"
+  sketch half_plan on xz { half = polygon([[0, 0], [6 mm, 0], [6 mm, -0.3 mm], [3 mm, -3.3 mm], [3 mm, -20 mm], [0, -20 mm]]) }
+  body = revolve(half_plan, axis: y)
+  sketch socket_plan on xy { socket = ngon(6, across: 4 mm) }
+  socket = cut(socket_plan, depth: 2 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}
