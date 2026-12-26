@@ -6,6 +6,10 @@ It is meant for car parks of offices, malls, hospitals, hotels, housing societie
 
 ![Seen from above: three parked cars, each with a sensor on its wheel stop, and what to keep away from](docs/images/where_it_goes.png)
 
+![Top and bottom of the circuit board](docs/images/pcb.png)
+
+![The board with the radio boards on it](docs/images/pcb_assembled.png)
+
 > [!IMPORTANT]
 > This is a proof of concept, meant for a company to take and develop into a finished product. The program compiles and its logic is tested on a computer, but nothing has been printed, wired or tried with a real car yet. Have someone qualified check the design and the wiring before you use it.
 
@@ -128,9 +132,7 @@ The radio board uses D1 to D5 and D8 to D10, so leave those free. The BAT pads a
 
 ## Circuit board
 
-![Top and bottom of the circuit board](docs/images/pcb.png)
-
-![The board with the radio boards on it](docs/images/pcb_assembled.png)
+The pictures of the board are [at the top of this page](#parking-sensor).
 
 The board replaces the wiring. The radio boards are the same bought ones, and the program does not change. The magnetic sensor stays on its own bought board beside it. The radio boards are simplified in the pictures.
 
