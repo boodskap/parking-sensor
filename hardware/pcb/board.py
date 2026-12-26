@@ -2,7 +2,7 @@
 from boardkit import Board, run
 b = Board("parking_sensor", "Parking sensor board", date="2026-12-26",
           outline=[(-39.6, -35.2), (-8.6, -35.2, 2.4), (-8.6, 1.6, 2.4), (-39.6, 1.6)],
-          texts=[("+", -15.4, -29.1, {"size": 0.9}), ("-", -15.4, -31.1, {"size": 0.9}), ("3V", -16.1, -9.75, {"size": 0.8}),
+          texts=[("+", -15.4, -30.1, {"size": 0.9}), ("-", -15.4, -32.1, {"size": 0.9}), ("3V", -16.1, -9.75, {"size": 0.8}),
                  ("G", -16.1, -12.25, {"size": 0.8}), ("CL", -16.1, -14.75, {"size": 0.8}), ("DA", -16.1, -17.25, {"size": 0.8})],
           notes=["Pins as in parking_sensor.ino: D6 SCL, D7 SDA of the magnetic sensor. D0 is free.",
                  "The magnetic sensor board lies beside this one and joins J2 by four short wires."])
